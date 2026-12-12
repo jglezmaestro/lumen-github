@@ -9,7 +9,10 @@
   <p>Volviendo a Lumen…</p>
   <p><a id="back" href="#">Abrir Lumen</a></p>
   <script>
-    const url = "lumen://github/installed" + location.search;  // conserva installation_id, setup_action y state
+    // state = identificador de la app que pidió el acceso (com.jglezmae.lumen o .pro); solo esos, para no redirigir a cualquier esquema
+    const p = new URLSearchParams(location.search);
+    const app = ["com.jglezmae.lumen", "com.jglezmae.lumen.pro"].includes(p.get("state")) ? p.get("state") : "com.jglezmae.lumen";
+    const url = app + "://github/installed" + location.search;
     document.getElementById("back").href = url;
     location.replace(url);
   </script>
