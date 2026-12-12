@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lumen</title>
+</head>
+<body style="font-family:-apple-system,sans-serif;text-align:center;padding:40px">
+  <p>Volviendo a Lumen…</p>
+  <p><a id="back" href="#">Abrir Lumen</a></p>
+  <script>
+    const url = "lumen://github/installed" + location.search;  // conserva installation_id, setup_action y state
+    document.getElementById("back").href = url;
+    location.replace(url);
+  </script>
+</body>
+</html>
